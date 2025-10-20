@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../config/env.dart';
 import '../core/themes/resource.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../config/env.dart';
+import '../core/themes/resource.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -18,7 +19,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         title: const Text('Splash Screen'),
       ),
       body: Center(
-        child: Text(Env.backendBaseUrl),
+        child: Image.asset(
+          R.ASSETS_IMAGES_ICON_FILME_NAV_BAR_INATIVO_PNG,
+          fit: BoxFit.cover,
+        ),
       ),
     );
   }

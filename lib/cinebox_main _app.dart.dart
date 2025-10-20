@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'ui/splash/splash.dart';
+import 'ui/splash/splash._screen.dart';
 
 class CineBoxMainApp extends StatelessWidget {
   const CineBoxMainApp({super.key});

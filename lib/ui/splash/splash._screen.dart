@@ -1,8 +1,10 @@
+import 'package:cinebox/ui/login/commands/check_user_logged_command.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/themes/resource.dart';
 import '../core/widgets/loader_messages.dart';
+import 'splash_view_model.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -14,31 +16,65 @@ class SplashScreen extends ConsumerStatefulWidget {
 class _SplashScreenState extends ConsumerState<SplashScreen>
     with LoaderMessages {
   @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(splashViewModelProvider).checkLoginAndRedirect();
+    });
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Splash Screen'),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          showLoader();
-          Future.delayed(const Duration(seconds: 2), () {
-            hideLoader();
-            showSuccessSnackBar('Splash carregado com sucesso!');
-            showErrorSnackBar('Este é um erro de exemplo.');
-            showInfoSnackBar('Esta é uma mensagem informativa.');
-          });
+    ref.listen(checkUserLoggedCommandProvider, (_, next) {
+      next.whenOrNull(
+        data: (data) {
+          final path = switch (data) {
+            true => '/home',
+            false => '/login',
+            null => '',
+          };
+
+          if (path.isNotEmpty && context.mounted) {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              path,
+              (route) => false,
+            );
+          }
         },
-        child: const Icon(
-          Icons.refresh,
-          color: Colors.amber,
-        ),
-      ),
-      body: Center(
-        child: Image.asset(
-          R.ASSETS_IMAGES_ICON_FILME_NAV_BAR_INATIVO_PNG,
-          fit: BoxFit.cover,
-        ),
+
+        error: (error, stackTrace) {
+          if (context.mounted) {
+            showErrorSnackBar('Erro ao verificar login do usuário.');
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              '/login',
+              (route) => false,
+            );
+          }
+        },
+      );
+    });
+
+    return Scaffold(
+      body: Stack(
+        children: [
+          Image.asset(
+            R.ASSETS_IMAGES_BG_LOGIN_PNG,
+            width: double.infinity,
+            height: double.infinity,
+            fit: BoxFit.cover,
+          ),
+          Container(
+            constraints: BoxConstraints.expand(),
+            color: Colors.black.withAlpha(170),
+          ),
+          Center(
+            child: Image.asset(
+              R.ASSETS_IMAGES_LOGO_PNG,
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'ui/login/login_screen.dart';
 import 'ui/splash/splash._screen.dart';
 
 class CineBoxMainApp extends StatelessWidget {
@@ -14,6 +15,7 @@ class CineBoxMainApp extends StatelessWidget {
       ),
       routes: {
         '/': (context) => const SplashScreen(),
+        '/login': (context) => const LoginScreen(),
       },
     );
   }

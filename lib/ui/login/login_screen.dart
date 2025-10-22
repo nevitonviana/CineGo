@@ -16,7 +16,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         title: const Text('Login Screen'),
       ),
       body: const Center(
-        child: Text('Welcome to the Login Screen!'),
+        child: Text(
+          'meu amor',
+          style: TextStyle(fontSize: 30, color: Colors.red),
+        ),
       ),
     );
   }

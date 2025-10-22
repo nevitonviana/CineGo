@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../config/env.dart';
+import '../../config/env.dart';
 
 part 'tmdb_rest_client_provider.g.dart';
 

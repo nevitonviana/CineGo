@@ -1,3 +1,5 @@
+import 'package:cinebox/ui/core/themes/resource.dart';
+import 'package:cinebox/ui/login/widgets/sign_in_google_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,16 +13,38 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Login Screen'),
-      ),
-      body: const Center(
-        child: Text(
-          'meu amor',
-          style: TextStyle(fontSize: 30, color: Colors.red),
+    return Stack(
+      children: [
+        Image.asset(
+          R.ASSETS_IMAGES_BG_LOGIN_PNG,
+          fit: BoxFit.cover,
+          width: double.infinity,
+          height: double.infinity,
         ),
-      ),
+        Container(
+          constraints: BoxConstraints.expand(),
+          color: Colors.black.withAlpha(170),
+        ),
+        Container(
+          constraints: BoxConstraints.expand(),
+          padding: EdgeInsets.only(top: 108),
+          child: Column(
+            spacing: 48,
+            children: [
+              Image.asset(
+                R.ASSETS_IMAGES_LOGO_PNG,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 32,
+                ),
+                child: SignInGoogleButton(),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

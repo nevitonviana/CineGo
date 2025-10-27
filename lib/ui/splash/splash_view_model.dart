@@ -1,4 +1,4 @@
-import 'package:cinebox/ui/login/commands/check_user_logged_command.dart';
+import 'package:cinebox/ui/splash/commands/check_user_logged_command.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'splash_view_model.g.dart';

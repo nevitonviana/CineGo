@@ -1,7 +1,10 @@
 import 'package:cinebox/ui/core/themes/resource.dart';
+import 'package:cinebox/ui/login/commands/login_with_google_command.dart';
 import 'package:cinebox/ui/login/widgets/sign_in_google_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'login_view_model.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -39,7 +42,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   horizontal: 24,
                   vertical: 32,
                 ),
-                child: SignInGoogleButton(),
+                child: Consumer(
+                  builder: (context, ref, child) {
+                    final state = ref.watch(loginWithGoogleCommandProvider);
+                    return SignInGoogleButton(
+                      isLoading: state.isLoading,
+                      onPressed: () {
+                        final viewModel = ref.read(loginViewModelProvider);
+
+                        viewModel.googleLogin();
+                      },
+                    );
+                  },
+                ),
               ),
             ],
           ),

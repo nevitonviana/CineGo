@@ -6,6 +6,6 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  GoogleSignIn.instance.initialize(clientId: Env.googleApiKey);
+  GoogleSignIn.instance.initialize(serverClientId: Env.googleApiKey);
   runApp(ProviderScope(child: CineBoxMainApp()));
 }

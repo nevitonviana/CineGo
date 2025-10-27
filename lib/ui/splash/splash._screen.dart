@@ -1,4 +1,4 @@
-import 'package:cinebox/ui/login/commands/check_user_logged_command.dart';
+import 'package:cinebox/ui/splash/commands/check_user_logged_command.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

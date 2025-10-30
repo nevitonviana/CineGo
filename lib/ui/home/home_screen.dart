@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../movies/movies_sreen.dart';
 import 'widgets/home_bottom_nav_bar_item.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -15,9 +16,7 @@ class HomeScreen extends StatelessWidget {
           opacity: animation,
           child: child,
         ),
-        child: Container(
-          color: Colors.amber,
-        ),
+        child: MoviesSreen(),
       ),
       bottomNavigationBar: HomeBottomNavBar(),
     );

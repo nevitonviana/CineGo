@@ -21,6 +21,7 @@ class HomeBottonNavBar extends BottomNavigationBarItem {
          activeIcon: Container(
            margin: EdgeInsets.only(top: margenTop, bottom: 5),
            child: Image.asset(
+            
              activeAsset,
              width: iconWidth,
              height: iconHeight,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'widgtes/genres_box.dart';
 import 'widgtes/movies_appbar.dart';
 
 class MoviesSreen extends ConsumerStatefulWidget {
@@ -16,6 +17,12 @@ class _MoviesSreenState extends ConsumerState<MoviesSreen> {
     return CustomScrollView(
       slivers: [
         MoviesAppbar(),
+        SliverToBoxAdapter(
+          child: Container(
+            margin: EdgeInsets.only(top: 22),
+            child: GenresBox(),
+          ),
+        ),
       ],
     );
   }

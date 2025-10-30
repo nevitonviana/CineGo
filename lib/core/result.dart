@@ -3,11 +3,9 @@ sealed class Result<T> {}
 class Unit {}
 
 class Success<T> extends Result<T> {
-  final T data;
+  final T value;
 
-  Success(this.data);
-
-  Object? get value => null;
+  Success(this.value);
 }
 
 class Failure<T> extends Result<T> {

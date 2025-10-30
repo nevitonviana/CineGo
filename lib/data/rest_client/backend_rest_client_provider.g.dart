@@ -47,4 +47,4 @@ final class BackenRestClientProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$backenRestClientHash() => r'0026743330ca18bb85414f9fa701b746a9e74bfd';
+String _$backenRestClientHash() => r'f2ae78db8ed6d2e4293a2d609290091f129743f6';

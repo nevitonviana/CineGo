@@ -1,3 +1,4 @@
+import 'package:cinebox/ui/movies/widgtes/movies_by_category.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -22,6 +23,9 @@ class _MoviesSreenState extends ConsumerState<MoviesSreen> {
             margin: EdgeInsets.only(top: 22),
             child: GenresBox(),
           ),
+        ),
+        SliverToBoxAdapter(
+          child: MoviesByCategory(),
         ),
       ],
     );

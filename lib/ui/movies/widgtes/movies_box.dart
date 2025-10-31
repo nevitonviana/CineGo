@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+
+import 'movie_card.dart';
+
+class MoviesBox extends StatelessWidget {
+  final String title;
+  const MoviesBox({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 20, top: 32, bottom: 25),
+          child: Text(
+            title,
+            style: Theme.of(
+              context,
+            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
+            textAlign: TextAlign.start,
+          ),
+        ),
+        SizedBox(
+          width: MediaQuery.sizeOf(context).width,
+          height: 253,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            physics: BouncingScrollPhysics(),
+            padding: EdgeInsets.only(left: 20),
+            itemCount: 10,
+            itemBuilder: (context, index) {
+              return MovieCard();
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}

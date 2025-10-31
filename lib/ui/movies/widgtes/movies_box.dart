@@ -4,7 +4,8 @@ import 'movie_card.dart';
 
 class MoviesBox extends StatelessWidget {
   final String title;
-  const MoviesBox({super.key, required this.title});
+  final bool vertical;
+  const MoviesBox({super.key, required this.title, this.vertical = false});
 
   @override
   Widget build(BuildContext context) {
@@ -21,20 +22,31 @@ class MoviesBox extends StatelessWidget {
             textAlign: TextAlign.start,
           ),
         ),
-        SizedBox(
-          width: MediaQuery.sizeOf(context).width,
-          height: 253,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            physics: BouncingScrollPhysics(),
-            padding: EdgeInsets.only(left: 20),
-            itemCount: 10,
-            itemBuilder: (context, index) {
-              return Container(
-                margin: EdgeInsets.only(right: 16),
-                child: MovieCard(),
-              );
-            },
+        Visibility(
+          visible: !vertical,
+          replacement: Center(
+            child: Wrap(
+              spacing: 20,
+              runSpacing: 20,
+              runAlignment: WrapAlignment.center,
+              children: [],
+            ),
+          ),
+          child: SizedBox(
+            width: MediaQuery.sizeOf(context).width,
+            height: 253,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              physics: BouncingScrollPhysics(),
+              padding: EdgeInsets.only(left: 20),
+              itemCount: 10,
+              itemBuilder: (context, index) {
+                return Container(
+                  margin: EdgeInsets.only(right: 16),
+                  child: MovieCard(),
+                );
+              },
+            ),
           ),
         ),
       ],

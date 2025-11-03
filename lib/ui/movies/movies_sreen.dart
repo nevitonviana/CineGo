@@ -1,10 +1,10 @@
-import 'package:cinebox/ui/movies/widgtes/movies_by_category.dart';
-import 'package:cinebox/ui/movies/widgtes/movies_by_gender.dart';
+import 'package:cinebox/ui/movies/widgtes/movies_by_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'widgtes/genres_box.dart';
 import 'widgtes/movies_appbar.dart';
+import 'widgtes/movies_by_gender.dart';
 
 class MoviesSreen extends ConsumerStatefulWidget {
   const MoviesSreen({super.key});
@@ -26,7 +26,7 @@ class _MoviesSreenState extends ConsumerState<MoviesSreen> {
           ),
         ),
         SliverToBoxAdapter(
-          child: MoviesByGender(),
+          child: MoviesBySearch(),
         ),
       ],
     );

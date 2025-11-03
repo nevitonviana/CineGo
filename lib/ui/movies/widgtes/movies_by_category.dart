@@ -1,6 +1,7 @@
-import 'package:cinebox/ui/movies/widgtes/movies_box.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'movies_box.dart';
 
 class MoviesByCategory extends ConsumerStatefulWidget {
   const MoviesByCategory({super.key});

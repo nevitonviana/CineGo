@@ -1,0 +1,80 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'get_movies_by_category_command.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(GetMoviesByCategoryCommand)
+const getMoviesByCategoryCommandProvider =
+    GetMoviesByCategoryCommandProvider._();
+
+final class GetMoviesByCategoryCommandProvider
+    extends
+        $NotifierProvider<
+          GetMoviesByCategoryCommand,
+          AsyncValue<MoviesByCategory?>
+        > {
+  const GetMoviesByCategoryCommandProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getMoviesByCategoryCommandProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getMoviesByCategoryCommandHash();
+
+  @$internal
+  @override
+  GetMoviesByCategoryCommand create() => GetMoviesByCategoryCommand();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<MoviesByCategory?> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<MoviesByCategory?>>(
+        value,
+      ),
+    );
+  }
+}
+
+String _$getMoviesByCategoryCommandHash() =>
+    r'5e60d38cbf320a92360668a63f0c7d4b0dc76190';
+
+abstract class _$GetMoviesByCategoryCommand
+    extends $Notifier<AsyncValue<MoviesByCategory?>> {
+  AsyncValue<MoviesByCategory?> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final created = build();
+    final ref =
+        this.ref
+            as $Ref<
+              AsyncValue<MoviesByCategory?>,
+              AsyncValue<MoviesByCategory?>
+            >;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                AsyncValue<MoviesByCategory?>,
+                AsyncValue<MoviesByCategory?>
+              >,
+              AsyncValue<MoviesByCategory?>,
+              Object?,
+              Object?
+            >;
+    element.handleValue(ref, created);
+  }
+}

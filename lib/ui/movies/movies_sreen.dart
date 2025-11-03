@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'widgtes/genres_box.dart';
 import 'widgtes/movies_appbar.dart';
-import 'widgtes/movies_by_gender.dart';
 
 class MoviesSreen extends ConsumerStatefulWidget {
   const MoviesSreen({super.key});

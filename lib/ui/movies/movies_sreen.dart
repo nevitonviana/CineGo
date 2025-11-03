@@ -1,3 +1,6 @@
+import 'package:cinebox/ui/movies/movies_viws_model.dart';
+import 'package:cinebox/ui/movies/widgtes/movies_by_category.dart';
+import 'package:cinebox/ui/movies/widgtes/movies_by_gender.dart';
 import 'package:cinebox/ui/movies/widgtes/movies_by_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +18,8 @@ class MoviesSreen extends ConsumerStatefulWidget {
 class _MoviesSreenState extends ConsumerState<MoviesSreen> {
   @override
   Widget build(BuildContext context) {
+    final moviesViewModel = ref.watch(moviesViwsModelProvider);
+
     return CustomScrollView(
       slivers: [
         MoviesAppbar(),
@@ -25,7 +30,11 @@ class _MoviesSreenState extends ConsumerState<MoviesSreen> {
           ),
         ),
         SliverToBoxAdapter(
-          child: MoviesBySearch(),
+          child: switch (moviesViewModel) {
+            MoviesViewEnum.byCategory => MoviesByCategory(),
+            MoviesViewEnum.bySearch => MoviesBySearch(),
+            MoviesViewEnum.byGenre => MoviesByGender(),
+          },
         ),
       ],
     );

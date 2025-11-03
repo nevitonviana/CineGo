@@ -1,7 +1,7 @@
 import 'package:cinebox/core/result.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../data/repositories/auth/repositores_providers.dart';
+import '../../../data/repositories/repositores_providers.dart';
 
 part 'check_user_logged_command.g.dart';
 

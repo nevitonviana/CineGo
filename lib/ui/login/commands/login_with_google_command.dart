@@ -1,7 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/result.dart';
-import '../../../data/repositories/auth/repositores_providers.dart';
+import '../../../data/repositories/repositores_providers.dart';
 
 part 'login_with_google_command.g.dart';
 

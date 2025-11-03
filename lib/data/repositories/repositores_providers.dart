@@ -1,8 +1,8 @@
 import 'package:cinebox/data/repositories/auth/auth_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../services/services_providers.dart';
-import 'auth_repository_impl.dart';
+import '../services/services_providers.dart';
+import 'auth/auth_repository_impl.dart';
 
 part 'repositores_providers.g.dart';
 

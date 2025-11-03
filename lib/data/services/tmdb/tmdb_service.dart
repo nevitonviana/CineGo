@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:retrofit/http.dart';
+import 'package:retrofit/retrofit.dart';
 
-import '../models/genre_response.dart';
-import '../models/movie_details_response.dart';
-import '../models/movie_respose.dart';
+import '../../models/genre_response.dart';
+import '../../models/movie_details_response.dart';
+import '../../models/movie_respose.dart';
 
 part 'tmdb_service.g.dart';
 
@@ -17,38 +17,38 @@ abstract class TmdbService {
   });
 
   @GET('/movie/popular')
-  Future<MovieRespose> getPopularMovies({
+  Future<MovieResponse> getPopularMovies({
     @Query('language') String language = 'pt-BR',
     @Query('page') int page = 1,
   });
 
   @GET('/movie/top_rated')
-  Future<MovieRespose> getTopRagedMovies({
+  Future<MovieResponse> getTopRagedMovies({
     @Query('language') String language = 'pt-BR',
     @Query('page') int page = 1,
   });
 
   @GET('/movie/now_playing')
-  Future<MovieRespose> getNowPlaying({
+  Future<MovieResponse> getNowPlaying({
     @Query('language') String language = 'pt-BR',
     @Query('page') int page = 1,
   });
 
   @GET('/movie/upcoming')
-  Future<MovieRespose> getUpComing({
+  Future<MovieResponse> getUpComingMoves({
     @Query('language') String language = 'pt-BR',
     @Query('page') int page = 1,
   });
 
   @GET('/search/movie')
-  Future<MovieRespose> searchMovies({
+  Future<MovieResponse> searchMovies({
     @Query('query') required String query,
     @Query('language') String language = 'pt-BR',
     @Query('page') int page = 1,
   });
 
   @GET('/discover/movie')
-  Future<MovieRespose> discoverMovies({
+  Future<MovieResponse> discoverMovies({
     @Query('language') String language = 'pt-BR',
     @Query('page') int page = 1,
     @Query('sort_by') String sortBy = 'popularity.desc',

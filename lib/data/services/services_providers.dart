@@ -1,12 +1,14 @@
-import 'package:cinebox/data/services/auth/auth_service.dart';
-import 'package:cinebox/data/services/google_signin/google_signin_service.dart';
-import 'package:cinebox/data/services/local_storage/local_storage.service.dart';
-import 'package:cinebox/data/services/local_storage/local_storage_service_impl.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../rest_client/backend_rest_client_provider.dart';
+import '../rest_client/tmdb_rest_client_provider.dart';
+import 'auth/auth_service.dart';
+import 'google_signin/google_signin_service.dart';
 import 'google_signin/google_signin_service_impl.dart';
+import 'local_storage/local_storage.service.dart';
+import 'local_storage/local_storage_service_impl.dart';
+import 'tmdb/tmdb_service.dart';
 
 part 'services_providers.g.dart';
 
@@ -23,4 +25,9 @@ LocalStorageService localStorageService(Ref ref) {
 @Riverpod()
 AuthService authService(Ref ref) {
   return AuthService(ref.read(backenRestClientProvider));
+}
+
+@Riverpod()
+TmdbService tmdbService(Ref ref) {
+  return TmdbService(ref.read(tmdbRestClientProvider));
 }

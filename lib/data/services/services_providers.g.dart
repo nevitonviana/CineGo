@@ -145,3 +145,44 @@ final class AuthServiceProvider
 }
 
 String _$authServiceHash() => r'bfe078ce9bd18e3ec89cb3868d0414e060204221';
+
+@ProviderFor(tmdbService)
+const tmdbServiceProvider = TmdbServiceProvider._();
+
+final class TmdbServiceProvider
+    extends $FunctionalProvider<TmdbService, TmdbService, TmdbService>
+    with $Provider<TmdbService> {
+  const TmdbServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'tmdbServiceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$tmdbServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<TmdbService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TmdbService create(Ref ref) {
+    return tmdbService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TmdbService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TmdbService>(value),
+    );
+  }
+}
+
+String _$tmdbServiceHash() => r'5d47855510e06c00e5d8cdc6c7ed012e79720480';

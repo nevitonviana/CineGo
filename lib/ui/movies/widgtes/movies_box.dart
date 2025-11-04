@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../../../domain/models/movie.dart';
 import 'movie_card.dart';
 
 class MoviesBox extends StatelessWidget {
   final String title;
   final bool vertical;
-  const MoviesBox({super.key, required this.title, this.vertical = false});
+  final List<Movie> movies;
+  const MoviesBox({
+    super.key,
+    required this.title,
+    this.vertical = false,
+    required this.movies,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +36,21 @@ class MoviesBox extends StatelessWidget {
               spacing: 20,
               runSpacing: 20,
               runAlignment: WrapAlignment.center,
-              children: [],
+              children: [
+                for (var movie in movies)
+                  MovieCard(
+                    id: movie.id,
+                    title: movie.title,
+                    year:
+                        movie.releaseDate != null &&
+                            movie.releaseDate!.isNotEmpty
+                        ? DateTime.parse(movie.releaseDate!).year
+                        : DateTime.now().year,
+                    imageUrl:
+                        'https://images.tmdb.org/t/p/w154/${movie.posterPath}',
+                    isFavorite: movie.isFavorite,
+                  ),
+              ],
             ),
           ),
           child: SizedBox(
@@ -39,11 +60,23 @@ class MoviesBox extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               physics: BouncingScrollPhysics(),
               padding: EdgeInsets.only(left: 20),
-              itemCount: 10,
+              itemCount: movies.length,
               itemBuilder: (context, index) {
+                final movie = movies[index];
                 return Container(
                   margin: EdgeInsets.only(right: 16),
-                  child: MovieCard(),
+                  child: MovieCard(
+                    id: movie.id,
+                    title: movie.title,
+                    year:
+                        movie.releaseDate != null &&
+                            movie.releaseDate!.isNotEmpty
+                        ? DateTime.parse(movie.releaseDate!).year
+                        : DateTime.now().year,
+                    imageUrl:
+                        'https://images.tmdb.org/t/p/w154/${movie.posterPath}',
+                    isFavorite: movie.isFavorite,
+                  ),
                 );
               },
             ),

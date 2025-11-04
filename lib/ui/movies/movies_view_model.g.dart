@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'movies_viws_model.dart';
+part of 'movies_view_model.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -41,7 +41,7 @@ final class MoviesViwsModelProvider
   }
 }
 
-String _$moviesViwsModelHash() => r'66f92337a3ef9f61e0fae10f4fe3f0cd0f01fd3e';
+String _$moviesViwsModelHash() => r'f5be3ef9a5aaa4b11e9501be3eaddfbe57c07ea4';
 
 abstract class _$MoviesViwsModel extends $Notifier<MoviesViewEnum> {
   MoviesViewEnum build();

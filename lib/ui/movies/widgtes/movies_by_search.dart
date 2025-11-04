@@ -18,6 +18,7 @@ class _MoviesBySearchState extends ConsumerState<MoviesBySearch> {
       child: MoviesBox(
         vertical: true,
         title: 'Filmes Encontrados',
+        movies: [],
       ),
     );
   }

@@ -1,4 +1,4 @@
-import 'package:cinebox/ui/movies/movies_viws_model.dart';
+import 'package:cinebox/ui/movies/movies_view_model.dart';
 import 'package:cinebox/ui/movies/widgtes/movies_by_category.dart';
 import 'package:cinebox/ui/movies/widgtes/movies_by_gender.dart';
 import 'package:cinebox/ui/movies/widgtes/movies_by_search.dart';
@@ -16,6 +16,14 @@ class MoviesSreen extends ConsumerStatefulWidget {
 }
 
 class _MoviesSreenState extends ConsumerState<MoviesSreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(moviesViwsModelProvider.notifier).fetchMoviesByCategory();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final moviesViewModel = ref.watch(moviesViwsModelProvider);

@@ -12,7 +12,7 @@ abstract class TmdbService {
   factory TmdbService(Dio dio, {String baseUrl}) = _TmdbService;
 
   @GET('/genre/movie/list')
-  Future<GenreResponse> getGenres({
+  Future<GenreResponse> getMoviesGenres({
     @Query('language') String language = 'pt-BR',
   });
 

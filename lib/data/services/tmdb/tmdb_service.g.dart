@@ -18,7 +18,7 @@ class _TmdbService implements TmdbService {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<GenreResponse> getGenres({String language = 'pt-BR'}) async {
+  Future<GenreResponse> getMoviesGenres({String language = 'pt-BR'}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'language': language};
     final _headers = <String, dynamic>{};

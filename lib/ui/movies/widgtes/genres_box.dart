@@ -39,13 +39,13 @@ class _GenresBoxState extends ConsumerState<GenresBox> {
               return InkWell(
                 borderRadius: BorderRadius.circular(20),
                 onTap: () {
-                  // if (selectedGenre.value == genre.id) {
-                  //   selectedGenre.value = 0;
-                  //   ref
-                  //       .read(moviesViwsModelProvider.notifier)
-                  //       .fetchMoviesByCategory();
-                  //   return;
-                  // }
+                  if (selectedGenre.value == genre.id) {
+                    selectedGenre.value = 0;
+                    ref
+                        .read(moviesViwsModelProvider.notifier)
+                        .fetchMoviesByCategory();
+                    return;
+                  }
 
                   selectedGenre.value = genre.id;
                   ref

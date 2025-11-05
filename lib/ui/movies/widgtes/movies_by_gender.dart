@@ -1,24 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../commands/get_movies_by_genre_command.dart';
 import 'movies_box.dart';
 
-class MoviesByGender extends ConsumerStatefulWidget {
+class MoviesByGender extends ConsumerWidget {
   const MoviesByGender({super.key});
 
   @override
-  ConsumerState<MoviesByGender> createState() => _MoviesByGenderState();
-}
-
-class _MoviesByGenderState extends ConsumerState<MoviesByGender> {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 130),
-      child: MoviesBox(
-        vertical: true,
-        title: 'Filmes Encontrados',
-        movies: [],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final searchMovies = ref.watch(getMoviesByGenreCommandProvider);
+    return searchMovies.when(
+      loading: () => Center(
+        child: CircularProgressIndicator(),
+      ),
+      error: (error, stackTrace) => Center(
+        child: Text("Error ao busca filmes"),
+      ),
+      data: (data) => Container(
+        margin: EdgeInsets.only(bottom: 130),
+        child: MoviesBox(
+          vertical: true,
+          title: 'Filmes Encontrados',
+          movies: data,
+        ),
       ),
     );
   }

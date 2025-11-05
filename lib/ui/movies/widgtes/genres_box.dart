@@ -1,16 +1,24 @@
-import 'package:cinebox/ui/core/themes/colors.dart';
-import 'package:cinebox/ui/movies/commands/get_genres_command.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class GenresBox extends ConsumerWidget {
-  final selectedGenre = ValueNotifier(0);
+import '../../core/themes/colors.dart';
+import '../commands/get_genres_command.dart';
+import '../movies_view_model.dart';
 
-  GenresBox({super.key});
+class GenresBox extends ConsumerStatefulWidget {
+  const GenresBox({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<GenresBox> createState() => _GenresBoxState();
+}
+
+class _GenresBoxState extends ConsumerState<GenresBox> {
+  final selectedGenre = ValueNotifier(0);
+
+  @override
+  Widget build(BuildContext context) {
     final genres = ref.watch(getGenresCommandProvider);
+
     return genres.when(
       loading: () => Center(
         child: CircularProgressIndicator(),
@@ -21,22 +29,33 @@ class GenresBox extends ConsumerWidget {
       data: (data) {
         return SizedBox(
           height: 25,
-          child: ValueListenableBuilder(
-            valueListenable: selectedGenre,
-            builder: (context, value, child) {
-              return ListView.builder(
-                padding: EdgeInsets.only(left: 16),
-                physics: BouncingScrollPhysics(),
-                scrollDirection: Axis.horizontal,
-                itemCount: data.length,
-                itemBuilder: (context, index) {
-                  final genre = data[index];
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(20),
-                    onTap: () {
-                      selectedGenre.value = genre.id;
-                    },
-                    child: Container(
+          child: ListView.builder(
+            padding: EdgeInsets.only(left: 16),
+            physics: BouncingScrollPhysics(),
+            scrollDirection: Axis.horizontal,
+            itemCount: data.length,
+            itemBuilder: (context, index) {
+              final genre = data[index];
+              return InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () {
+                  // if (selectedGenre.value == genre.id) {
+                  //   selectedGenre.value = 0;
+                  //   ref
+                  //       .read(moviesViwsModelProvider.notifier)
+                  //       .fetchMoviesByCategory();
+                  //   return;
+                  // }
+
+                  selectedGenre.value = genre.id;
+                  ref
+                      .read(moviesViwsModelProvider.notifier)
+                      .fetchMoviesByGenre(genre.id);
+                },
+                child: ValueListenableBuilder(
+                  valueListenable: selectedGenre,
+                  builder: (_, value, _) {
+                    return Container(
                       margin: EdgeInsets.only(right: 8),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(20),
@@ -44,22 +63,20 @@ class GenresBox extends ConsumerWidget {
                             ? AppColors.redColor
                             : AppColors.darkGrey,
                       ),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12,
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 12),
                       child: Center(
                         child: Text(
                           genre.name,
                           style: TextStyle(
                             fontSize: 14,
-                            fontWeight: FontWeight.w400,
                             color: Colors.white,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               );
             },
           ),

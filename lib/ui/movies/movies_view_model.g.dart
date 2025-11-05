@@ -41,7 +41,7 @@ final class MoviesViwsModelProvider
   }
 }
 
-String _$moviesViwsModelHash() => r'f5be3ef9a5aaa4b11e9501be3eaddfbe57c07ea4';
+String _$moviesViwsModelHash() => r'5a35613edc4744faa9bf687870cca2294ead9c5d';
 
 abstract class _$MoviesViwsModel extends $Notifier<MoviesViewEnum> {
   MoviesViewEnum build();

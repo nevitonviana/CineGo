@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+// import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cinebox/ui/core/themes/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,37 +36,38 @@ class _MovieCardState extends ConsumerState<MovieCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CachedNetworkImage(
-                imageUrl: widget.imageUrl,
+              Image.network(widget.imageUrl),
 
-                imageBuilder: (context, imageProvider) => Container(
-                  width: 148,
-                  height: 184,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    image: DecorationImage(
-                      image: imageProvider,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                placeholder: (context, url) => Center(
-                  child: CircularProgressIndicator(),
-                ),
-                errorWidget: (context, url, error) => Container(
-                  width: 148,
-                  height: 184,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: Colors.grey,
-                  ),
-                  child: Icon(
-                    Icons.error,
-                    color: Colors.red,
-                  ),
-                ),
-              ),
+              // CachedNetworkImage(
+              //   imageUrl: widget.imageUrl,
 
+              //   imageBuilder: (context, imageProvider) => Container(
+              //     width: 148,
+              //     height: 184,
+              //     decoration: BoxDecoration(
+              //       borderRadius: BorderRadius.circular(8),
+              //       image: DecorationImage(
+              //         image: imageProvider,
+              //         fit: BoxFit.cover,
+              //       ),
+              //     ),
+              //   ),
+              //   placeholder: (context, url) => Center(
+              //     child: CircularProgressIndicator(),
+              //   ),
+              //   errorWidget: (context, url, error) => Container(
+              //     width: 148,
+              //     height: 184,
+              //     decoration: BoxDecoration(
+              //       borderRadius: BorderRadius.circular(8),
+              //       color: Colors.grey,
+              //     ),
+              //     child: Icon(
+              //       Icons.error,
+              //       color: Colors.red,
+              //     ),
+              //   ),
+              // )
               SizedBox(height: 16),
               Text(
                 widget.title,

@@ -49,7 +49,7 @@ final class GetMoviesByCategoryCommandProvider
 }
 
 String _$getMoviesByCategoryCommandHash() =>
-    r'5e60d38cbf320a92360668a63f0c7d4b0dc76190';
+    r'47cd1a2ecb4137b6a0c834fcafb099875fd6988c';
 
 abstract class _$GetMoviesByCategoryCommand
     extends $Notifier<AsyncValue<MoviesByCategory?>> {

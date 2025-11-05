@@ -8,6 +8,7 @@ part 'get_movies_by_category_command.g.dart';
 
 @riverpod
 class GetMoviesByCategoryCommand extends _$GetMoviesByCategoryCommand {
+  @override
   AsyncValue<MoviesByCategory?> build() {
     return const AsyncData(null);
   }

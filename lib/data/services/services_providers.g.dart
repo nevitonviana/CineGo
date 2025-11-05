@@ -186,3 +186,51 @@ final class TmdbServiceProvider
 }
 
 String _$tmdbServiceHash() => r'5d47855510e06c00e5d8cdc6c7ed012e79720480';
+
+@ProviderFor(getMoviesByNameUsecasa)
+const getMoviesByNameUsecasaProvider = GetMoviesByNameUsecasaProvider._();
+
+final class GetMoviesByNameUsecasaProvider
+    extends
+        $FunctionalProvider<
+          GetMoviesByNameUsecasa,
+          GetMoviesByNameUsecasa,
+          GetMoviesByNameUsecasa
+        >
+    with $Provider<GetMoviesByNameUsecasa> {
+  const GetMoviesByNameUsecasaProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getMoviesByNameUsecasaProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getMoviesByNameUsecasaHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetMoviesByNameUsecasa> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetMoviesByNameUsecasa create(Ref ref) {
+    return getMoviesByNameUsecasa(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetMoviesByNameUsecasa value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetMoviesByNameUsecasa>(value),
+    );
+  }
+}
+
+String _$getMoviesByNameUsecasaHash() =>
+    r'df6bbf8c6aece862c6d5a92bcf8043d3813dc1a3';

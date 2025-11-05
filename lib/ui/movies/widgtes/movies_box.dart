@@ -74,6 +74,7 @@ class MoviesBox extends StatelessWidget {
                         ? DateTime.parse(movie.releaseDate!).year
                         : DateTime.now().year,
                     imageUrl:
+                        // https://images.tmdb.org/t/p/w154/
                         'https://images.tmdb.org/t/p/w154/${movie.posterPath}',
                     isFavorite: movie.isFavorite,
                   ),

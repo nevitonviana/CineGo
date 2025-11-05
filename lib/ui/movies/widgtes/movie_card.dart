@@ -36,11 +36,15 @@ class _MovieCardState extends ConsumerState<MovieCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Image.network(widget.imageUrl),
+              SizedBox(
+                width: 148,
+                height: 184,
+                child: Image.network(widget.imageUrl),
+              ),
+              // https://images.tmdb.org/t/p/w154/
 
               // CachedNetworkImage(
               //   imageUrl: widget.imageUrl,
-
               //   imageBuilder: (context, imageProvider) => Container(
               //     width: 148,
               //     height: 184,

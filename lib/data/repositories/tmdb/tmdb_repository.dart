@@ -29,7 +29,5 @@ abstract interface class TmdbRepository {
     required int genreId,
   });
 
-  Future<Result<List<Movie>>> searchMovies({
-    required String query,
-  });
+  Future<Result<List<Movie>>> searchMovies({required String query});
 }

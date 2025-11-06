@@ -43,7 +43,7 @@ final class SearchMoviesByNameCommandProvider
 }
 
 String _$searchMoviesByNameCommandHash() =>
-    r'dc93ed2d49575c171972874b9d8dd8924ee6a4ca';
+    r'a2289b1a6ca91585056bb40027ab30f66644fe4b';
 
 abstract class _$SearchMoviesByNameCommand
     extends $Notifier<AsyncValue<List<Movie>>> {

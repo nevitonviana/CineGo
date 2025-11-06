@@ -14,7 +14,7 @@ class SearchMoviesByNameCommand extends _$SearchMoviesByNameCommand {
   Future<void> execute(String name) async {
     state = AsyncLoading();
     final searchMovieUC = ref.read(getMoviesByNameUsecasaProvider);
-    final result = await searchMovieUC.execute(query: name);
+    final result = await searchMovieUC.execute(genreId: name);
 
     state = switch (result) {
       Success(:final value) => AsyncData(value),

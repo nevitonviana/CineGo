@@ -37,7 +37,10 @@ TmdbService tmdbService(Ref ref) {
 
 @Riverpod()
 GetMoviesByNameUsecasa getMoviesByNameUsecasa(Ref ref) =>
-    GetMoviesByNameUsecasa(tmdbRepository: ref.read(tmdbRepositoryProvider));
+    GetMoviesByNameUsecasa(
+      tmdbRepository: ref.read(tmdbRepositoryProvider),
+      moviesRepository: ref.read(moviesRepositoryProvider),
+    );
 
 @Riverpod()
 MoviesService moviesService(Ref ref) =>

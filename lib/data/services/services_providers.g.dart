@@ -233,7 +233,7 @@ final class GetMoviesByNameUsecasaProvider
 }
 
 String _$getMoviesByNameUsecasaHash() =>
-    r'df6bbf8c6aece862c6d5a92bcf8043d3813dc1a3';
+    r'954d4a11f2e6d2a51d93b09dabfad8573e0cc84b';
 
 @ProviderFor(moviesService)
 const moviesServiceProvider = MoviesServiceProvider._();

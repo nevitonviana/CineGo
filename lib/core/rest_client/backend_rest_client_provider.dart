@@ -37,6 +37,7 @@ class BackendAuthInterceptor extends Interceptor {
         (route) => false,
       );
     }
+    handler.reject(err);
   }
 }
 

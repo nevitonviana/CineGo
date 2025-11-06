@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../command/favorite_movie_command.dart';
+import '../command/save_favorite_command.dart';
 import '../themes/colors.dart';
+import 'loader_messages.dart';
+import 'movie_card_view_model.dart';
 
 class MovieCard extends ConsumerStatefulWidget {
   final int id;
@@ -27,11 +30,11 @@ class MovieCard extends ConsumerStatefulWidget {
   ConsumerState<MovieCard> createState() => _MovieCardState();
 }
 
-class _MovieCardState extends ConsumerState<MovieCard> {
+class _MovieCardState extends ConsumerState<MovieCard> with LoaderMessages {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPersistentFrameCallback(
+    WidgetsBinding.instance.addPostFrameCallback(
       (_) {
         ref
             .read(favoriteMovieCommandProvider(widget.id).notifier)
@@ -43,7 +46,18 @@ class _MovieCardState extends ConsumerState<MovieCard> {
   @override
   Widget build(BuildContext context) {
     final isFavorite = ref.watch(favoriteMovieCommandProvider(widget.id));
-
+    ref.listen(
+      saveFavoriteCommandProvider(widget.key!, widget.id),
+      (_, next) {
+        next.whenOrNull(
+          error: (error, stackTrace) {
+            showErrorSnackBar(
+              'Desculpe não foi possivel adicionar o seu filme no favorito',
+            );
+          },
+        );
+      },
+    );
     return Stack(
       children: [
         SizedBox(
@@ -57,8 +71,6 @@ class _MovieCardState extends ConsumerState<MovieCard> {
                 height: 184,
                 child: Image.network(widget.imageUrl),
               ),
-              // https://images.tmdb.org/t/p/w154/
-
               // CachedNetworkImage(
               //   imageUrl: widget.imageUrl,
               //   imageBuilder: (context, imageProvider) => Container(
@@ -120,7 +132,22 @@ class _MovieCardState extends ConsumerState<MovieCard> {
               radius: 20,
               backgroundColor: Colors.white,
               child: IconButton(
-                onPressed: () {},
+                onPressed: () {
+                  ref
+                      .read(
+                        movieCardViewModelProvider(
+                          widget.key!,
+                          widget.id,
+                        ).notifier,
+                      )
+                      .addOrRemoveFavorite(
+                        id: widget.id,
+                        title: widget.title,
+                        posterPath: widget.imageUrl,
+                        year: widget.year,
+                        favorite: !isFavorite,
+                      );
+                },
                 icon: Icon(
                   isFavorite ? Icons.favorite : Icons.favorite_border,
                   color: isFavorite ? AppColors.redColor : AppColors.lightGrey,

@@ -234,3 +234,44 @@ final class GetMoviesByNameUsecasaProvider
 
 String _$getMoviesByNameUsecasaHash() =>
     r'df6bbf8c6aece862c6d5a92bcf8043d3813dc1a3';
+
+@ProviderFor(moviesService)
+const moviesServiceProvider = MoviesServiceProvider._();
+
+final class MoviesServiceProvider
+    extends $FunctionalProvider<MoviesService, MoviesService, MoviesService>
+    with $Provider<MoviesService> {
+  const MoviesServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'moviesServiceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$moviesServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<MoviesService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  MoviesService create(Ref ref) {
+    return moviesService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(MoviesService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<MoviesService>(value),
+    );
+  }
+}
+
+String _$moviesServiceHash() => r'4492925da82632d4bb5eb7923803e5a8c2f1d0c9';

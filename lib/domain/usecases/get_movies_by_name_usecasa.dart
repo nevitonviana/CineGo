@@ -17,7 +17,7 @@ class GetMoviesByNameUsecasa {
        _moviesRepository = moviesRepository;
 
   Future<Result<List<Movie>>> execute({required String genreId}) async {
-    final result = Future.wait(
+    final result = await Future.wait(
       [
         _moviesRepository.getMyFavoritesMovies(),
         _tmdbRepository.searchMovies(query: genreId),
@@ -26,10 +26,10 @@ class GetMoviesByNameUsecasa {
 
     if (result case [
       Success<List<FavoriteMovie>>(value: final favorites),
-      Success<List<Movie>>(value: final moviByGenre),
+      Success<List<Movie>>(value: final movies),
     ]) {
       final favoritesIDs = favorites.map((f) => f.id).toList();
-      return Success(moviByGenre.markAsFavorite(favoritesIDs));
+      return Success(movies.markAsFavorite(favoritesIDs));
     }
 
     return Failure(Exception('error ao busca filmes por nome'));

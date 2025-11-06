@@ -1,8 +1,11 @@
-import 'package:cinebox/ui/home/home_screen.dart';
 import 'package:flutter/material.dart';
 
+import 'ui/core/themes/theme.dart';
+import 'ui/home/home_screen.dart';
 import 'ui/login/login_screen.dart';
 import 'ui/splash/splash._screen.dart';
+
+final navKey = GlobalKey<NavigatorState>();
 
 class CineBoxMainApp extends StatelessWidget {
   const CineBoxMainApp({super.key});
@@ -11,9 +14,8 @@ class CineBoxMainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'CineBox',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      navigatorKey: navKey,
+      theme: AppTheme.theme,
       routes: {
         '/': (context) => const SplashScreen(),
         '/login': (context) => const LoginScreen(),

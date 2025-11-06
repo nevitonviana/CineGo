@@ -3,8 +3,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../domain/usecases/get_movies_by_name_usecasa.dart';
 import '../repositories/repositores_providers.dart';
-import '../rest_client/backend_rest_client_provider.dart';
-import '../rest_client/tmdb_rest_client_provider.dart';
+import '../../core/rest_client/backend_rest_client_provider.dart';
+import '../../core/rest_client/tmdb_rest_client_provider.dart';
 import 'auth/auth_service.dart';
 import 'google_signin/google_signin_service.dart';
 import 'google_signin/google_signin_service_impl.dart';

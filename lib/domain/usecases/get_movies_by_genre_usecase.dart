@@ -17,7 +17,7 @@ class GetMoviesByGenreUsecase {
        _moviesRepository = moviesRepository;
 
   Future<Result<List<Movie>>> execute({required int genreId}) async {
-    final result = Future.wait(
+    final result = await Future.wait(
       [
         _moviesRepository.getMyFavoritesMovies(),
         _tmdbRepository.getMoviesByGenres(genreId: genreId),

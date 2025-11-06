@@ -1,4 +1,5 @@
 // import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cinebox/ui/core/command/remove_favorito_command.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -53,6 +54,18 @@ class _MovieCardState extends ConsumerState<MovieCard> with LoaderMessages {
           error: (error, stackTrace) {
             showErrorSnackBar(
               'Desculpe não foi possivel adicionar o seu filme no favorito',
+            );
+          },
+        );
+      },
+    );
+    ref.listen(
+      removeFavoritoCommandProvider(widget.key!, widget.id),
+      (_, next) {
+        next.whenOrNull(
+          error: (error, stackTrace) {
+            showErrorSnackBar(
+              'Desculpe não foi possivel remover o seu filme no favorito',
             );
           },
         );

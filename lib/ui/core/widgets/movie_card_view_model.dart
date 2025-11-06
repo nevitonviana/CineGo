@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../command/remove_favorito_command.dart';
 import '../command/save_favorite_command.dart';
 
 part 'movie_card_view_model.g.dart';
@@ -21,6 +22,8 @@ class MovieCardViewModel extends _$MovieCardViewModel {
       ref
           .read(saveFavoriteCommandProvider(key, movieId).notifier)
           .execute(id: id, title: title, posterPath: posterPath, year: year);
-    } else {}
+    } else {
+      ref.read(removeFavoritoCommandProvider(key, movieId).notifier).execute();
+    }
   }
 }

@@ -59,7 +59,7 @@ final class MovieCardViewModelProvider
 }
 
 String _$movieCardViewModelHash() =>
-    r'53e8784a9d6e9cf6e439ec9793178526ce03939c';
+    r'c79720a0a65b1626aa87a2c72b109b341b67c48b';
 
 final class MovieCardViewModelFamily extends $Family
     with

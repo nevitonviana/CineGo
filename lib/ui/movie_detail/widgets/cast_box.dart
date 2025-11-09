@@ -1,10 +1,14 @@
+import 'package:cinebox/data/models/movie_detail.dart';
 import 'package:cinebox/ui/core/themes/colors.dart';
 import 'package:cinebox/ui/core/themes/text_styles.dart';
 import 'package:cinebox/ui/movie_detail/widgets/actor_card.dart';
 import 'package:flutter/material.dart';
 
 class CastBox extends StatelessWidget {
-  const CastBox({super.key});
+  final MovieDetail _movieDetail;
+
+  const CastBox({super.key, required MovieDetail movieDetail})
+    : _movieDetail = movieDetail;
 
   @override
   Widget build(BuildContext context) {
@@ -24,14 +28,15 @@ class CastBox extends StatelessWidget {
           SizedBox(
             height: 150,
             child: ListView.builder(
-              itemCount: 10,
+              itemCount: _movieDetail.cast.length,
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) {
+                final actor = _movieDetail.cast[index];
                 return ActorCard(
                   imageUrl:
-                      'https://intrinseca.com.br/wp-content/uploads/2013/02/capa_A_hospedeira_300dpi_red.jpg',
-                  name: 'name',
-                  character: 'character',
+                      'https://image.tmdb.org/t/p/w342/${actor.profilePath}',
+                  name: actor.name,
+                  character: actor.character,
                 );
               },
             ),

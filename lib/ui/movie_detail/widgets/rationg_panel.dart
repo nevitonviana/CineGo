@@ -10,6 +10,7 @@ class RationgPanel extends StatelessWidget {
     super.key,
     required this.vateAverge,
     required this.voteCount,
+    required voteAverage,
   });
 
   @override

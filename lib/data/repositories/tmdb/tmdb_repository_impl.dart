@@ -30,9 +30,9 @@ class TmdbRepositoryImpl implements TmdbRepository {
       );
       return Success(MovieMappers.mapToMovies(moviesData));
     } on DioException catch (e, s) {
-      log('Error ao buscar filmes populares', error: e, stackTrace: s);
+      log('Erro ao buscar getPopularMovies', error: e, stackTrace: s);
       return Failure(
-        DataException(message: 'Erro ao buscar filmes populares'),
+        DataException(message: 'Erro ao buscar os filmes populares'),
       );
     }
   }
@@ -49,9 +49,9 @@ class TmdbRepositoryImpl implements TmdbRepository {
       );
       return Success(MovieMappers.mapToMovies(moviesData));
     } on DioException catch (e, s) {
-      log('Error ao buscar filmes populares', error: e, stackTrace: s);
+      log('Erro ao buscar getPopularMovies', error: e, stackTrace: s);
       return Failure(
-        DataException(message: 'Erro ao buscar filmes populares'),
+        DataException(message: 'Erro ao buscar os filmes populares'),
       );
     }
   }
@@ -68,9 +68,9 @@ class TmdbRepositoryImpl implements TmdbRepository {
       );
       return Success(MovieMappers.mapToMovies(moviesData));
     } on DioException catch (e, s) {
-      log('Error ao buscar filmes populares', error: e, stackTrace: s);
+      log('Erro ao buscar getPopularMovies', error: e, stackTrace: s);
       return Failure(
-        DataException(message: 'Erro ao buscar filmes populares'),
+        DataException(message: 'Erro ao buscar os filmes populares'),
       );
     }
   }
@@ -87,9 +87,9 @@ class TmdbRepositoryImpl implements TmdbRepository {
       );
       return Success(MovieMappers.mapToMovies(moviesData));
     } on DioException catch (e, s) {
-      log('Error ao buscar filmes populares', error: e, stackTrace: s);
+      log('Erro ao buscar getPopularMovies', error: e, stackTrace: s);
       return Failure(
-        DataException(message: 'Erro ao buscar filmes populares'),
+        DataException(message: 'Erro ao buscar os filmes populares'),
       );
     }
   }
@@ -99,9 +99,7 @@ class TmdbRepositoryImpl implements TmdbRepository {
     try {
       final data = await _tmdbService.getMoviesGenres();
       final genres = data.genres
-          .map(
-            (g) => Genre(id: g.id, name: g.name),
-          )
+          .map((g) => Genre(id: g.id, name: g.name))
           .toList();
       return Success(genres);
     } on DioException catch (e, s) {
@@ -118,13 +116,9 @@ class TmdbRepositoryImpl implements TmdbRepository {
       );
       return Success(MovieMappers.mapToMovies(data));
     } on DioException catch (e, s) {
-      log(
-        'Erro ao busca filmes por generos',
-        error: e,
-        stackTrace: s,
-      );
+      log('Erro ao buscar filmes por genero', error: e, stackTrace: s);
       return Failure(
-        DataException(message: 'Erro ao buscar filmes por generos'),
+        DataException(message: 'Erro ao buscar filmes por genero'),
       );
     }
   }
@@ -146,7 +140,7 @@ class TmdbRepositoryImpl implements TmdbRepository {
   Future<Result<MovieDetail>> getMovieDetail({required int movieId}) async {
     final response = await _tmdbService.getMovieDetails(
       movieId,
-      appendToResponse: 'credits, videos,recommendations,release_dates,images',
+      appendToResponse: 'credits,videos,recommendations,release_dates,images',
     );
 
     final movieDetail = MovieDetail(
@@ -157,23 +151,24 @@ class TmdbRepositoryImpl implements TmdbRepository {
       voteAverage: response.voteAverage,
       voteCount: response.voteCount,
       images: response.images.backdrops
-          .map((e) => 'https://image.tmdb.org/t/p/w342${e.filePath}')
+          .map(
+            (i) => 'https://image.tmdb.org/t/p/w342/${i.filePath}',
+          )
           .toList(),
       cast: response.credits.cast
           .map(
-            (e) => Cast(
-              name: e.name,
-              character: e.character,
-              profilePath: e.profilePath,
+            (c) => Cast(
+              name: c.name,
+              character: c.character,
+              profilePath: c.profilePath,
             ),
           )
           .toList(),
       genres: response.genres
-          .map((e) => Genre(id: e.id, name: e.name))
+          .map((g) => Genre(id: g.id, name: g.name))
           .toList(),
-      videos: response.videos.results.map((e) => e.key).toList(),
+      videos: response.videos.results.map((v) => v.key).toList(),
     );
-
     return Success(movieDetail);
   }
 }

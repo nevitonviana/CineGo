@@ -48,7 +48,7 @@ final class GetFavoritesCommandProvider
 }
 
 String _$getFavoritesCommandHash() =>
-    r'1bbade9dd4d02724d376a3777c55966ffa335d77';
+    r'8126046964a7bfd9f2a25e08cb4aca22bedfc92d';
 
 abstract class _$GetFavoritesCommand
     extends $Notifier<AsyncValue<List<FavoriteMovie>>> {

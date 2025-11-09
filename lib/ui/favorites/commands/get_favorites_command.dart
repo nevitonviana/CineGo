@@ -18,7 +18,7 @@ class GetFavoritesCommand extends _$GetFavoritesCommand {
     state = switch (result) {
       Success(:final value) => AsyncData(value),
       Failure() => AsyncError(
-        Exception('Erro ao buscar filmes favoritos'),
+        Exception('Erro ao buscar filme favoritos'),
         StackTrace.current,
       ),
     };

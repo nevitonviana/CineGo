@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/models/favorite_movie.dart';
+import '../core/widgets/loader_messages.dart';
 import '../core/widgets/movie_card.dart';
 import 'commands/favorites_view_model.dart';
 import 'commands/get_favorites_command.dart';
@@ -13,7 +14,8 @@ class FavoritesScreen extends ConsumerStatefulWidget {
   ConsumerState<FavoritesScreen> createState() => _FavoritesScreenState();
 }
 
-class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
+class _FavoritesScreenState extends ConsumerState<FavoritesScreen>
+    with LoaderMessages {
   @override
   void initState() {
     super.initState();
@@ -64,6 +66,13 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                           year: year,
                           imageUrl: imageUrl,
                           isFavorite: true,
+                          onFavoriteTap: () async {
+                            showLoader();
+                            await ref
+                                .read(favoritesViewModelProvider)
+                                .deleteFavoriteMovie(id);
+                            hideLoader();
+                          },
                         ),
                       );
                     },

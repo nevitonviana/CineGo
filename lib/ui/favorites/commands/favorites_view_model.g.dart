@@ -55,4 +55,4 @@ final class FavoritesViewModelProvider
 }
 
 String _$favoritesViewModelHash() =>
-    r'60f6ba7d9298e925564300fc725ec3ceb80eed2e';
+    r'bce409fc204b8d2bb1ff3aa9f200ba1350d171d9';

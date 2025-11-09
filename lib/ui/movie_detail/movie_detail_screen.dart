@@ -1,10 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:cinebox/ui/core/themes/colors.dart';
-import 'package:cinebox/ui/core/themes/text_styles.dart';
-import 'package:cinebox/ui/movie_detail/widgets/cast_box.dart';
+import 'package:cinebox/ui/movie_detail/widgets/rationg_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_stars/flutter_rating_stars.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../core/themes/colors.dart';
+import '../core/themes/text_styles.dart';
+import 'widgets/cast_box.dart';
+import 'widgets/movie_trailer.dart';
 
 class MovieDetailScreen extends ConsumerStatefulWidget {
   const MovieDetailScreen({super.key});
@@ -81,6 +84,9 @@ class _MovieDetailScreenState extends ConsumerState<MovieDetailScreen> {
                   ),
 
                   CastBox(),
+                  MovieTrailer(),
+                  const SizedBox(height: 30),
+                  RationgPanel(vateAverge: 20, voteCount: 20),
                 ],
               ),
             ),

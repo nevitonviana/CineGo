@@ -1,21 +1,21 @@
-import 'package:cinebox/ui/movies/movies_view_model.dart';
-import 'package:cinebox/ui/movies/widgtes/movies_by_category.dart';
-import 'package:cinebox/ui/movies/widgtes/movies_by_gender.dart';
-import 'package:cinebox/ui/movies/widgtes/movies_by_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'movies_view_model.dart';
 import 'widgtes/genres_box.dart';
 import 'widgtes/movies_appbar.dart';
+import 'widgtes/movies_by_category.dart';
+import 'widgtes/movies_by_gender.dart';
+import 'widgtes/movies_by_search.dart';
 
-class MoviesSreen extends ConsumerStatefulWidget {
-  const MoviesSreen({super.key});
+class MoviesScreen extends ConsumerStatefulWidget {
+  const MoviesScreen({super.key});
 
   @override
-  ConsumerState<MoviesSreen> createState() => _MoviesSreenState();
+  ConsumerState<MoviesScreen> createState() => _MoviesSreenState();
 }
 
-class _MoviesSreenState extends ConsumerState<MoviesSreen> {
+class _MoviesSreenState extends ConsumerState<MoviesScreen> {
   @override
   void initState() {
     super.initState();

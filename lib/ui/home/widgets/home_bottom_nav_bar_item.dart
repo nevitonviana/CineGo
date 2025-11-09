@@ -1,12 +1,24 @@
-import 'package:cinebox/ui/core/themes/colors.dart';
-import 'package:cinebox/ui/home/widgets/home_botton_nav_bar.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/themes/colors.dart';
 import '../../core/themes/resource.dart';
+import 'home_botton_nav_bar.dart';
 
-class HomeBottomNavBar extends StatelessWidget {
-  const HomeBottomNavBar({super.key});
+class HomeBottomNavBar extends StatefulWidget {
+  final int currentIndex;
+  final ValueChanged<int> onTap;
 
+  const HomeBottomNavBar({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
+  });
+
+  @override
+  State<HomeBottomNavBar> createState() => _HomeBottomNavBarState();
+}
+
+class _HomeBottomNavBarState extends State<HomeBottomNavBar> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -26,10 +38,11 @@ class HomeBottomNavBar extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(30.0),
         child: BottomNavigationBar(
+          onTap: widget.onTap,
           enableFeedback: false,
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
-          currentIndex: 1,
+          currentIndex: widget.currentIndex,
           selectedItemColor: AppColors.redColor,
           unselectedItemColor: AppColors.lightGrey,
           selectedLabelStyle: TextStyle(

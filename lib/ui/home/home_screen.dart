@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../movies/movies_sreen.dart';
+import '../favorites/favorites_screen.dart';
+import '../movies/movies_sceen.dart';
 import 'widgets/home_bottom_nav_bar_item.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  ConsumerState<ConsumerStatefulWidget> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  int _currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +25,20 @@ class HomeScreen extends StatelessWidget {
           opacity: animation,
           child: child,
         ),
-        child: MoviesSreen(),
+        child: switch (_currentIndex) {
+          0 => MoviesScreen(key: ValueKey(0)),
+          1 => FavoritesScreen(key: ValueKey(1)),
+          _ => MoviesScreen(key: ValueKey(0)),
+        },
       ),
-      bottomNavigationBar: HomeBottomNavBar(),
+      bottomNavigationBar: HomeBottomNavBar(
+        currentIndex: _currentIndex,
+        onTap: (value) {
+          setState(() {
+            _currentIndex = value;
+          });
+        },
+      ),
     );
   }
 }

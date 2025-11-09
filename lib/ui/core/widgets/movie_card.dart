@@ -48,7 +48,8 @@ class _MovieCardState extends ConsumerState<MovieCard> with LoaderMessages {
   Widget build(BuildContext context) {
     final isFavorite = ref.watch(favoriteMovieCommandProvider(widget.id));
     ref.listen(
-      saveFavoriteCommandProvider(widget.key!, widget.id),
+      //// TODO rever
+      saveFavoriteCommandProvider(widget.key ?? UniqueKey(), widget.id),
       (_, next) {
         next.whenOrNull(
           error: (error, stackTrace) {
@@ -60,7 +61,8 @@ class _MovieCardState extends ConsumerState<MovieCard> with LoaderMessages {
       },
     );
     ref.listen(
-      removeFavoritoCommandProvider(widget.key!, widget.id),
+      //// TODO rever
+      removeFavoritoCommandProvider(widget.key ?? UniqueKey(), widget.id),
       (_, next) {
         next.whenOrNull(
           error: (error, stackTrace) {

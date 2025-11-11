@@ -4,7 +4,6 @@
 
 ## 📸 Capturas de Tela
 
-*(Adicione screenshots do app em funcionamento aqui)*
 
 ## 🧠 Visão Geral
 
